@@ -1,10 +1,10 @@
-// Separate stills allow Panel 01 to use its natural 3:1 ratio while Panels 02
-// and 03 retain their original 1280 × 240 pixels and animation durations.
+// Separate stills preserve the original 1280 × 240 panel dimensions and
+// animation durations while allowing individual artwork updates.
 (() => {
   const panels = [
     {
-      number: "01", width: 2172, height: 724, duration: 1700,
-      alt: "01 — S2 & S3 CELL. A SHARED UNDERSTANDING. The team shares information so everyone has a common understanding of the situation. ONE SHARED PICTURE. Tropical atlas with purple names Emma, Lucy, Grace and Sophie, and marker pens and caps."
+      number: "01", width: 1280, height: 240, duration: 1700,
+      alt: "01 — S2 & S3 CELL. SEE THE SITUATION. We gather information, study the ground and piece together a clearer picture of the battlefield so commanders can understand what lies ahead. CLARITY STARTS WITH INFORMATION."
     },
     {
       number: "02", width: 1280, height: 240, duration: 1650,
@@ -19,7 +19,7 @@
   const stage = document.querySelector(".visual-stage");
   const fullscreen = document.querySelector("[data-viewer]");
   const ready = panels.map((panel) => {
-    panel.src = `/media/function-08-panel-${panel.number}.png`;
+    panel.src = `/media/function-08-panel-${panel.number}.png?v=2`;
     const preload = new Image();
     preload.src = panel.src;
     return preload.decode();
