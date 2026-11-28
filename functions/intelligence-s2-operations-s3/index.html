@@ -8,6 +8,18 @@
   <title>MR Battalion Functions</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2333461d'/%3E%3Cpath d='M5 23V9h5l6 7 6-7h5v14h-5v-7l-6 7-6-7v7z' fill='%23f2e7cc'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/styles.css?v=6">
+  <style>
+    /* Keep Panel 01's complete 3:1 artwork clear of the fullscreen control. */
+    .visual-stage[data-panel="01"] .visual-action {
+      position: relative;
+      top: auto;
+      right: auto;
+      display: grid;
+      margin: .55rem .55rem .55rem auto;
+    }
+    .fullscreen-view[data-panel="01"] { padding-top: 4rem; }
+    .fullscreen-view[data-panel="01"] img { height: calc(100dvh - 4rem); }
+  </style>
 </head>
 <body class="detail-page" data-function="intelligence-s2-operations-s3">
   <div class="top-rule"></div>
@@ -19,8 +31,8 @@
         <p class="detail-subtitle" data-subtitle></p>
       </div>
     </header>
-    <section class="visual-stage" aria-label="Animated function visual">
-      <img data-animation src="" alt="" width="1280" height="240" fetchpriority="high" decoding="async">
+    <section class="visual-stage" data-panel="01" aria-label="Animated function visual">
+      <img data-s2-panel src="/media/function-08-panel-01.png" alt="01 — S2 &amp; S3 CELL. A SHARED UNDERSTANDING. The team shares information so everyone has a common understanding of the situation. ONE SHARED PICTURE. Tropical atlas with purple names Emma, Lucy, Grace and Sophie, and marker pens and caps." width="2172" height="724" fetchpriority="high" decoding="async">
       <button class="visual-action" type="button" data-open-viewer aria-label="View animation full screen">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
       </button>
@@ -39,10 +51,11 @@
     <a data-next href="/"><span>Next</span><span aria-hidden="true">›</span></a>
   </nav>
   <div class="fullscreen-view" data-viewer aria-hidden="true" role="dialog" aria-label="Full-screen animation">
-    <img data-animation src="" alt="">
+    <img data-s2-panel src="/media/function-08-panel-01.png" alt="" width="2172" height="724">
     <button class="visual-action fullscreen-close" type="button" data-close-viewer aria-label="Close full screen">×</button>
   </div>
   <script src="/functions.js"></script>
   <script src="/detail.js"></script>
+  <script src="/functions/intelligence-s2-operations-s3/panels.js"></script>
 </body>
 </html>
